@@ -1,0 +1,12 @@
+{
+  \"projectName\": \"Aspen Project Template\",
+  \"trelloBoardId\": \"\",
+  \"ghRepo\": \"AXOVIA-ASPEN/aspen-project-template\",
+  \"org\": \"AXOVIA-ASPEN\",
+  \"description\": \"Standard starter template with Makefile, CI/CD, linting, dashboard integration.\",
+  \"sprintGoal\": \"Setup &amp; Initial Sprint\",
+  \"sprintPoints\": 20,
+  \"testCoverageTarget\": 90,
+  \"ghPages\": true,
+  \"deployTarget\": \"gh-pages\"
+}

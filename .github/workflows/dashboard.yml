@@ -1,0 +1,29 @@
+name: Update Dashboard
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout dashboard template
+        uses: actions/checkout@v4
+        with:
+          repository: AXOVIA-ASPEN/project-dashboard-template
+          path: dashboard
+
+      - name: Copy config
+        run: cp config.json dashboard/config.json
+
+      - name: Commit to dashboard
+        uses: cpina/github-action-push-to-another-repository@main
+        env:
+          API_TOKEN_GITHUB: ${{ secrets.API_TOKEN_GITHUB }}
+        with:
+          source: .
+          destination: AXOVIA-ASPEN/project-dashboard-template
+          github_token: ${{ secrets.API_TOKEN_GITHUB }}
+          target_branch: main
